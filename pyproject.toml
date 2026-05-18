@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "luyu"
+version = "1.0.0"
+description = "Personal ML toolkit: gradient monitoring, training diagnosis, and utilities"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+dependencies = [
+    "torch>=1.10",
+]
+
+[project.optional-dependencies]
+wandb = ["wandb"]
+
+[project.scripts]
+luyu-diagnose = "luyu.gradient_monitor.diagnose:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
